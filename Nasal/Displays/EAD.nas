@@ -29,6 +29,7 @@ var Value = {
 	n1: [0, 0, 0, 0],
 	n1Lim: 0,
 	n2: [0, 0, 0, 0],
+	oilPsi: [0, 0, 0, 0],
 	rev: [0, 0, 0, 0],
 };
 
@@ -242,15 +243,49 @@ var CanvasEad = {
 		me["FF4"].setText(sprintf("%d", math.round(Value.ff[3], 50)));
 		me["FF4_needle"].setRotation((math.min(Value.ff[3] / 4000, 1) * 180 + math.max(math.min((Value.ff[3] - 4000) / 11000, 1), 0) * 90) * D2R);
 		
-		me["OilPsi1"].setText(sprintf("%d", math.round(Prop.oilPsi[0].getValue())) ~ "PSI");
-		me["OilPsi2"].setText(sprintf("%d", math.round(Prop.oilPsi[1].getValue())) ~ "PSI");
-		me["OilPsi3"].setText(sprintf("%d", math.round(Prop.oilPsi[2].getValue())) ~ "PSI");
-		me["OilPsi4"].setText(sprintf("%d", math.round(Prop.oilPsi[3].getValue())) ~ "PSI");
+		Value.oilPsi[0] = math.round(Prop.oilPsi[0].getValue());
+		Value.oilPsi[1] = math.round(Prop.oilPsi[1].getValue());
+		Value.oilPsi[2] = math.round(Prop.oilPsi[2].getValue());
+		Value.oilPsi[3] = math.round(Prop.oilPsi[3].getValue());
 		
-		me["OilTemp1"].setText(sprintf("%d", math.round(Prop.oilTemp[0].getValue())) ~ "C");
-		me["OilTemp2"].setText(sprintf("%d", math.round(Prop.oilTemp[1].getValue())) ~ "C");
-		me["OilTemp3"].setText(sprintf("%d", math.round(Prop.oilTemp[2].getValue())) ~ "C");
-		me["OilTemp4"].setText(sprintf("%d", math.round(Prop.oilTemp[3].getValue())) ~ "C");
+		me["OilPsi1"].setText(sprintf("%d", Value.oilPsi[0]));
+		me["OilPsi2"].setText(sprintf("%d", Value.oilPsi[1]));
+		me["OilPsi3"].setText(sprintf("%d", Value.oilPsi[2]));
+		me["OilPsi4"].setText(sprintf("%d", Value.oilPsi[3]));
+		
+		if (Value.oilPsi[0] < 30) {
+			me["OilPsi1_box"].setColor(1, 0, 0);
+			me["OilPsi1_box"].setColorFill(1, 0, 0);
+		} else {
+			me["OilPsi1_box"].setColor(1, 1, 1);
+			me["OilPsi1_box"].setColorFill(0, 0, 0);
+		}
+		if (Value.oilPsi[1] < 30) {
+			me["OilPsi2_box"].setColor(1, 0, 0);
+			me["OilPsi2_box"].setColorFill(1, 0, 0);
+		} else {
+			me["OilPsi2_box"].setColor(1, 1, 1);
+			me["OilPsi2_box"].setColorFill(0, 0, 0);
+		}
+		if (Value.oilPsi[2] < 30) {
+			me["OilPsi3_box"].setColor(1, 0, 0);
+			me["OilPsi3_box"].setColorFill(1, 0, 0);
+		} else {
+			me["OilPsi3_box"].setColor(1, 1, 1);
+			me["OilPsi3_box"].setColorFill(0, 0, 0);
+		}
+		if (Value.oilPsi[3] < 30) {
+			me["OilPsi4_box"].setColor(1, 0, 0);
+			me["OilPsi4_box"].setColorFill(1, 0, 0);
+		} else {
+			me["OilPsi4_box"].setColor(1, 1, 1);
+			me["OilPsi4_box"].setColorFill(0, 0, 0);
+		}
+		
+		me["OilTemp1"].setText(sprintf("%d", math.round(Prop.oilTemp[0].getValue())) ~ " C");
+		me["OilTemp2"].setText(sprintf("%d", math.round(Prop.oilTemp[1].getValue())) ~ " C");
+		me["OilTemp3"].setText(sprintf("%d", math.round(Prop.oilTemp[2].getValue())) ~ " C");
+		me["OilTemp4"].setText(sprintf("%d", math.round(Prop.oilTemp[3].getValue())) ~ " C");
 		
 		me["G_needle"].setTranslation(math.clamp((Prop.gAccel.getValue() - 1) * 50, -150, 150), 0);
 		me["G_max"].setTranslation(math.clamp((Prop.gMax.getValue() - 1) * 50, -150, 150), 0);
@@ -331,9 +366,13 @@ var KeyList = [
 	"N24",
 	"N24_needle",
 	"OilPsi1",
+	"OilPsi1_box",
 	"OilPsi2",
+	"OilPsi2_box",
 	"OilPsi3",
+	"OilPsi3_box",
 	"OilPsi4",
+	"OilPsi4_box",
 	"OilTemp1",
 	"OilTemp2",
 	"OilTemp3",
